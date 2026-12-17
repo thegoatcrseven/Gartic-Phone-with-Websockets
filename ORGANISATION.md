@@ -2,7 +2,8 @@
 
 Équipe : **King** (tech lead), **Fedi**, **Greg**.
 
-> Remarque : le sujet dit « en binôme ». À trois, vérifiez avec l'enseignant que c'est accepté.
+> Le travail à trois est validé avec l'enseignant.
+> Contrainte technique : **WebSockets natifs uniquement** (paquet `ws` déjà installé). **Socket.IO est interdit.** Aucune bibliothèque de ce type ne doit être ajoutée.
 
 ## 1. Principe de travail
 
@@ -32,7 +33,7 @@ Répartition de charge : King porte aussi les merges, la revue de code et le REA
 | T0.2 | Arborescence des fichiers et rôle de chaque module | King | `PROTOCOL.md` |
 | T0.3 | Interface lobby ↔ moteur : fonctions que le lobby appelle, messages que le moteur renvoie | King + Fedi | `PROTOCOL.md` |
 | T0.4 | Créer les branches `feat/backend-lobby`, `feat/backend-game`, `feat/frontend` | King | Branches créées |
-| T0.5 | Activer la protection de `main` (interdire le push direct si possible) | King | PR obligatoires |
+| T0.5 | Protéger `main` sur GitHub : PR obligatoire avant merge, pas de push direct | King | Push direct refusé sur `main` |
 
 ## 4. Tâches — King (tech lead, `feat/backend-lobby`)
 
