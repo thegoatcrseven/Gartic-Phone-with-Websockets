@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="UTF-8">
+  <title>Base WebSocket</title>
+  <p id="statut">wait mf ...</p>
+  <input id="message" placeholder="Écris un message">
+  <button id="envoyer">send it fam</button>
+  <ul id="messages"></ul>
+
+  <script>
+    const socket = new WebSocket(`ws://${location.host}`)
+    const statut = document.querySelector('#statut')
+    const messages = document.querySelector('#messages')
+
+    socket.onopen = () => {
+      statut.textContent = 'Connecté'
+    }
+
+    socket.onmessage = (event) => {
+      const ligne = document.createElement('li')
+      ligne.textContent = event.data
+      messages.appendChild(ligne)
+    }
+
+    document.querySelector('#envoyer').onclick = () => {
+      const champ = document.querySelector('#message')
+      if (champ.value.trim() !== '') {
+        socket.send(champ.value)
+        champ.value = ''
+      }
+    }
+  </script>
+</html>
